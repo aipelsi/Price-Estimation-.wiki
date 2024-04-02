@@ -13,8 +13,10 @@ After exploring the data further, we were able to gain more insight in the possi
 4.	Offer more online and billboard ads to retain customers.  
 Out of all these factors, rate and loan terms are something that e-care can control directly and by changing the parameters we were able to get insight, predict and estimate possible revenue for e-car.  After estimating and predicting the acceptance of each loan we can attempt to optimize the pricing by using parameters from our preferred model. In seeking to validate our hypothesis that the "Interest rate has a causal effect on the decision made by customers," we propose employing causal inference and estimating the effect of manipulating the rate (APR) 
 We are proposing to use the methods below to predict loan outcomes and optimize the pricing better to maximize returns. Models we attempted are below. 
+
 **a.	Logistic Regression:**
 The model was executed and had about 82% accuracy. However, there was multicollinearity in the price, car types, term, and Fico score. After conducting further literature research, we concluded that the model doesn’t account for endogeneity and can result in significant underestimation in price. We consider the role of endogeneity in customized pricing in which a seller gains information out a potential buyer before quoting a price. If there is more data gained between the buyer and seller prior to the final price being set, then buyer characteristics such as FICO score, income, risk observed by the seller but clearly identified in the data may be an additional source of endogeneity. Logistic regression phyton based code will be submitted with the solution package.
+
 **b.	Causal Inference**
 Utilizing the exploratory data, our analysis indicates that the Interest rate plays a pivotal role in customers' loan acceptance or rejection decisions. Based on empirical evidence and the presented data, we posit that the interest rate holds a causal influence on loan decisions within the provided dataset. To further investigate this claim, we define our variables as follows:
 Dependent variable: Loan decision (Accept=1 or Deny=0)
@@ -22,9 +24,11 @@ Independent Variable: Interest ('rate')
 Instrumental (IV) variable: Season
 Control Variables: equal amount of e-care customers randomly assigned but will not receive any treatment. 
 Given the constraints of the limited shared data in this case, we faced challenges in identifying a suitable IV variable. However, upon closer examination, Nomis we decided to use season as IV variable. We noticed that the rate was higher in spring, and summer and it’s known that Auto buying is higher in these seasons. Leveraging this seasonal data, we opted to consider it as a factor influencing the interest rate offered, though not directly impacting the ultimate decision made by customers. To mitigate confounding variables, our control group will comprise individuals from the same city of residence in theory for this assignment purpose we can’t use city as criteria as it is not available in the dataset. 
-Action: 
+
+**Action:** 
 **Cleaning Data set and Training Causal Model:**
 The dataset contains 208077 data sets. After cleaning the data and observing trends (see the code submitted for data cleaning and observed insights), we divided the dataset to three equal parts n= 69363 per group. Partition1 was utilized to train the IVSLS model using the factors we mentioned above. Partition3 and partition2 were used as treatment and control sets respectively. We choose to consider tier, Car Type, Amount, Competition Rate and IV variable [Rate ~ Season] to train our model. The model yielded R^2 value of 0.81 and Accuracy was 88.8%. Once the model was trained, we moved on to our experiment section. Code base will be submitted with the package. 
+
 **Experiment: **
 Based on the Nomis solution case suggestion we decided to segment our data further to 8 (using the median as the breaking point) Tiers then treat each loan in the tier with varying rates. The baseline acceptance rate was 26.10% and 23.3% for our experimental (treatment) and control groups respectively. The samples were assigned randomly, and we decided to not manipulate the data further to avoid biases. We decided to start by matching the competitor’s rate (general market rate) form tier 3- 8 initially and vary the rate to optimize it better. We found that matching the competitors rate yielded ~75% acceptance rate and thus we had room to quote a bit higher to minimize risk and still meet our goal of >50% acceptance rate. Finally, we decided to match the market rate for new cars but add two value +2% for the other cars (refinance and used). The final acceptance rate was 66%. 
 Net Profit Optimization: 
